@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>开云 · 识别站点用途</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #f2f4f8;
+      font-family: system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      line-height: 1.6;
+      color: #1e2a3a;
+    }
+    /* 深色头图区域 — 故事感开场 */
+    .hero {
+      background: linear-gradient(145deg, #0b141e 0%, #1a2938 100%);
+      color: #e9edf3;
+      padding: 4rem 1.5rem 3.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 60%;
+      height: 2px;
+      background: #3c8dbc;
+      bottom: 0;
+      left: 20%;
+      opacity: 0.4;
+    }
+    .hero h1 {
+      font-size: 2.4rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      margin-bottom: 0.75rem;
+    }
+    .hero p.sub {
+      font-size: 1.15rem;
+      color: #b3c9db;
+      max-width: 680px;
+      margin: 0 auto;
+      font-weight: 350;
+    }
+    /* 浅色正文区 — 承接段落与卡片 */
+    .content-wrapper {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 3rem;
+    }
+    .intro-text {
+      font-size: 1.08rem;
+      margin-bottom: 2.2rem;
+      background: #ffffff;
+      padding: 1.8rem 2rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02);
+    }
+    .intro-text strong {
+      color: #1f6390;
+    }
+    .intro-text a {
+      color: #1f6390;
+      text-decoration: none;
+      border-bottom: 2px solid rgba(31, 99, 144, 0.3);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .intro-text a:hover {
+      border-bottom-color: #1f6390;
+      color: #0a3f62;
+    }
+    /* 特点列表 — 信息密度高 */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+      margin: 2rem 0 2.5rem;
+    }
+    .feature-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 1.5rem 1.2rem;
+      border-left: 4px solid #3c8dbc;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .feature-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(0,20,40,0.06);
+    }
+    .feature-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+      color: #0c1c2b;
+      font-weight: 600;
+    }
+    .feature-card p {
+      font-size: 0.95rem;
+      color: #3e5468;
+    }
+    /* 场景简述 + 提示 */
+    .scenario-block {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 1.8rem 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.02);
+    }
+    .scenario-block h2 {
+      font-size: 1.4rem;
+      font-weight: 500;
+      margin-bottom: 0.8rem;
+      color: #142433;
+    }
+    .scenario-block ul {
+      list-style: none;
+      padding: 0;
+    }
+    .scenario-block li {
+      padding: 0.5rem 0 0.5rem 1.8rem;
+      position: relative;
+      color: #264053;
+    }
+    .scenario-block li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: #3c8dbc;
+      font-weight: bold;
+    }
+    .scenario-block a {
+      color: #1f6390;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .scenario-block a:hover {
+      border-bottom-color: #1f6390;
+    }
+    /* FAQ 摘要 — 克制且实用 */
+    .faq-mini {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 1.8rem 2rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.02);
+    }
+    .faq-mini h3 {
+      font-size: 1.2rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+      color: #142433;
+    }
+    .faq-item {
+      margin-bottom: 0.8rem;
+    }
+    .faq-item strong {
+      display: block;
+      font-weight: 600;
+      color: #1a2f40;
+      margin-bottom: 0.2rem;
+    }
+    .faq-item p {
+      margin: 0;
+      color: #3e5468;
+      font-size: 0.95rem;
+      padding-left: 0.2rem;
+    }
+    .faq-item a {
+      color: #1f6390;
+      text-decoration: none;
+      border-bottom: 1px dotted rgba(31,99,144,0.4);
+    }
+    .faq-item a:hover {
+      border-bottom-style: solid;
+    }
+    /* 温和结尾 */
+    .gentle-footer {
+      margin-top: 2.5rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #6d7e8e;
+      border-top: 1px solid #dce2ea;
+      padding-top: 1.8rem;
+    }
+    .gentle-footer a {
+      color: #3c8dbc;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+    .gentle-footer a:hover {
+      border-bottom-color: #3c8dbc;
+    }
+    /* 响应式 */
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      .hero p.sub {
+        font-size: 1rem;
+      }
+      .content-wrapper {
+        padding: 1.5rem 1rem;
+      }
+      .intro-text, .scenario-block, .faq-mini {
+        padding: 1.2rem 1rem;
+      }
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <h1>开云 · 先理解，再使用</h1>
+    <p class="sub">一个面向信息检索与资源定位的平台，帮助用户快速判断网站是否匹配自身需求。</p>
+  </section>
+
+  <div class="content-wrapper">
+    <!-- 承接段落：从用户识别用途切入 -->
+    <div class="intro-text">
+      当你第一次访问一个站点，最自然的反应是：“它为我提供什么？” 
+      <strong>开云</strong> 的页面结构围绕这一基础问题展开——没有冗余装饰，侧重功能说明与使用场景。
+      无论你是想确认其服务边界，还是评估内容是否适用，都可以借助站点明确的信息分区快速决策。
+      <br><br>
+      本介绍页旨在帮助你建立对 <a href="https://hot-kaaiyun.com">开云</a> 的清晰认知：它并非单一工具，而是一个包含多种信息模块的整合入口。
+    </div>
+
+    <!-- 特点列表：高信息密度 -->
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h3>模块化分区</h3>
+        <p>页面内容依功能逻辑组织，每个区块独立说明一个维度。</p>
+      </div>
+      <div class="feature-card">
+        <h3>低认知负担</h3>
+        <p>不依赖复杂术语，用日常表述解释站点用途与边界。</p>
+      </div>
+      <div class="feature-card">
+        <h3>场景导向</h3>
+        <p>以典型使用情境为线索，降低理解成本。</p>
+      </div>
+      <div class="feature-card">
+        <h3>信息透明</h3>
+        <p>不刻意隐藏局限或适用范围，提供客观参考依据。</p>
+      </div>
+    </div>
+
+    <!-- 场景简述 + 内嵌链接 -->
+    <div class="scenario-block">
+      <h2>常见使用情境</h2>
+      <ul>
+        <li>你想快速了解一个站点是否提供资料汇总或导航功能——<a href="https://hot-kaaiyun.com">开云</a> 的首页能让你在几秒内做出判断。</li>
+        <li>需要比较不同信息入口的侧重方向，通过结构化的描述区块辅助决策。</li>
+        <li>作为日常参考，用来验证其他来源的描述是否与站点实际情况一致。</li>
+      </ul>
+    </div>
+
+    <!-- FAQ 摘要：克制问答 -->
+    <div class="faq-mini">
+      <h3>简要说明 · FAQ 摘要</h3>
+      <div class="faq-item">
+        <strong>开云 的主要定位？</strong>
+        <p>一个以信息聚合与分类展示为特征的站点，强调导航效率与内容可读性。更多细节可参考 <a href="https://hot-kaaiyun.com">开云</a> 的页面结构。</p>
+      </div>
+      <div class="faq-item">
+        <strong>为什么要注意站点用途识别？</strong>
+        <p>避免因信息错配导致误判。先理解平台边界，再决定是否深入使用。</p>
+      </div>
+      <div class="faq-item">
+        <strong>介绍页会频繁更新吗？</strong>
+        <p>介绍页反映当前版本的主要特征，具体功能细节以实际站点为准。</p>
+      </div>
+    </div>
+
+    <!-- 温和结尾 -->
+    <div class="gentle-footer">
+      <p>页面基于实际观察整理，旨在提供客观描述。<br>
+      如需直接了解 <a href="https://hot-kaaiyun.com">开云</a>，可前往对应域名查看完整内容。</p>
+      <p style="margin-top: 0.5rem; font-size: 0.8rem; color: #8b9aab;">— 简洁 · 专业 · 信息优先 —</p>
+    </div>
+  </div>
+</body>
+</html>
